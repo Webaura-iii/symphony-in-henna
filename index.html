@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Symphony in Henna | Mehendi Artistry</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script>
+tailwind.config = {
+  darkMode: "class",
+  theme: {
+    extend: {
+      colors: {
+        "background": "#fbf9f5",
+        "on-surface": "#1b1c1a",
+        "on-surface-variant": "#554240",
+        "surface-variant": "#e4e2de",
+        "surface-container-low": "#f5f3ef",
+        "surface-container": "#efeeea",
+        "surface-container-high": "#eae8e4",
+        "surface-container-highest": "#e4e2de",
+        "outline": "#887270",
+        "outline-variant": "#dbc0be",
+        "primary": "#3e0003",
+        "on-primary": "#ffffff",
+        "primary-container": "#5d1212",
+        "on-primary-container": "#e27770",
+        "inverse-primary": "#ffb3ad",
+        "secondary": "#895100",
+        "on-secondary": "#ffffff",
+        "secondary-container": "#fead4e",
+        "on-secondary-container": "#704200",
+        "tertiary": "#251800",
+        "tertiary-container": "#3f2b00",
+        "tertiary-fixed": "#ffdea6",
+        "on-tertiary-fixed": "#271900",
+        "tertiary-fixed-dim": "#ecc070",
+        "on-tertiary-container": "#b79045",
+        "surface-tint": "#9c413d",
+        "inverse-surface": "#30312e",
+        "surface-dim": "#dbdad6",
+        "surface-bright": "#fbf9f5",
+      },
+      fontFamily: {
+        "display": ["Playfair Display", "serif"],
+        "body": ["Plus Jakarta Sans", "sans-serif"],
+      },
+    },
+  },
+}
+</script>
+<style>
+  .material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  }
+  .hero-gradient {
+    background: linear-gradient(to bottom, rgba(62,0,3,0.3) 0%, rgba(62,0,3,0.85) 100%);
+  }
+  .reveal-up {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+  .reveal-up.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  /* Henna decorative SVG pattern overlay */
+  .henna-pattern-bg {
+    position: relative;
+  }
+  .henna-pattern-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23887270' stroke-width='0.4' opacity='0.15'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Ccircle cx='30' cy='30' r='4'/%3E%3Cpath d='M30 10 Q35 20 30 30 Q25 20 30 10'/%3E%3Cpath d='M50 30 Q40 35 30 30 Q40 25 50 30'/%3E%3Cpath d='M30 50 Q25 40 30 30 Q35 40 30 50'/%3E%3Cpath d='M10 30 Q20 25 30 30 Q20 35 10 30'/%3E%3C/g%3E%3C/svg%3E");
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+  body { background-color: #fbf9f5; color: #1b1c1a; }
+  /* Gallery hover effects */
+  .gallery-card img {
+    transition: transform 0.7s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .gallery-card:hover img {
+    transform: scale(1.06);
+  }
+  .gallery-card .card-overlay {
+    opacity: 0;
+    transition: opacity 0.5s ease;
+  }
+  .gallery-card:hover .card-overlay {
+    opacity: 1;
+  }
+  /* Floating scroll indicator */
+  @keyframes bounce-slow {
+    0%, 100% { transform: translateY(0) translateX(-50%); }
+    50% { transform: translateY(8px) translateX(-50%); }
+  }
+  .scroll-bounce {
+    animation: bounce-slow 2s ease-in-out infinite;
+  }
+  /* Service card border shimmer */
+  .service-card {
+    border: 1px solid #dbc0be;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  }
+  .service-card:hover {
+    border-color: #895100;
+    box-shadow: 0 8px 40px rgba(62,0,3,0.08);
+    transform: translateY(-4px);
+  }
+  /* Process step */
+  .process-step {
+    position: relative;
+  }
+  .process-step:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 28px;
+    left: calc(50% + 28px);
+    width: calc(100% - 56px);
+    height: 1px;
+    background: linear-gradient(to right, #dbc0be, transparent);
+  }
+  @media (max-width: 768px) {
+    .process-step:not(:last-child)::after { display: none; }
+  }
+  /* Input focus */
+  input:focus, textarea:focus {
+    outline: none;
+    border-color: #895100;
+  }
+  /* Decorative divider */
+  .gold-line {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  .gold-line::before, .gold-line::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(to right, transparent, #887270, transparent);
+  }
+  /* Nav transition */
+  #main-nav {
+    transition: padding 0.3s ease, box-shadow 0.3s ease;
+  }
+</style>
+</head>
+<body>
+
+<!-- ========== NAVIGATION ========== -->
+<header id="main-nav" class="fixed w-full top-0 left-0 z-50 bg-[#fbf9f5]/90 backdrop-blur-md border-b border-[#dbc0be]/30">
+  <div class="max-w-[1280px] mx-auto flex justify-between items-center px-6 py-4">
+    <a href="#" class="flex items-center gap-3 group">
+      <span class="material-symbols-outlined text-[#3e0003] text-3xl" style="font-variation-settings:'FILL' 1;">spa</span>
+      <span class="font-display text-xl font-semibold text-[#3e0003] tracking-tight">Symphony in Henna</span>
+    </a>
+    <nav class="hidden md:flex items-center gap-8">
+      <a href="#portfolio" class="font-body text-sm font-semibold tracking-wider uppercase text-[#895100] border-b-2 border-[#895100] pb-0.5 transition-colors">Portfolio</a>
+      <a href="#services" class="font-body text-sm font-semibold tracking-wider uppercase text-[#554240] hover:text-[#895100] pb-0.5 border-b-2 border-transparent hover:border-[#895100] transition-colors">Services</a>
+      <a href="#process" class="font-body text-sm font-semibold tracking-wider uppercase text-[#554240] hover:text-[#895100] pb-0.5 border-b-2 border-transparent hover:border-[#895100] transition-colors">Process</a>
+      <a href="#contact" class="font-body text-sm font-semibold tracking-wider uppercase text-[#554240] hover:text-[#895100] pb-0.5 border-b-2 border-transparent hover:border-[#895100] transition-colors">Contact</a>
+    </nav>
+    <a href="#contact" class="hidden md:inline-flex items-center gap-2 px-6 py-2.5 bg-[#3e0003] text-white font-body text-sm font-semibold rounded-full hover:bg-[#5d1212] transition-all transform hover:-translate-y-0.5 shadow-md">
+      Book a Session
+    </a>
+    <button class="md:hidden p-2 text-[#554240]" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
+      <span class="material-symbols-outlined text-2xl">menu</span>
+    </button>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" class="hidden md:hidden bg-[#fbf9f5] border-t border-[#dbc0be]/30 px-6 py-4 flex flex-col gap-4">
+    <a href="#portfolio" class="font-body text-sm font-semibold tracking-wider uppercase text-[#895100]" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Portfolio</a>
+    <a href="#services" class="font-body text-sm font-semibold tracking-wider uppercase text-[#554240]" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Services</a>
+    <a href="#process" class="font-body text-sm font-semibold tracking-wider uppercase text-[#554240]" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Process</a>
+    <a href="#contact" class="font-body text-sm font-semibold tracking-wider uppercase text-[#554240]" onclick="document.getElementById('mobile-menu').classList.add('hidden')">Contact</a>
+    <a href="#contact" class="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#3e0003] text-white font-body text-sm font-semibold rounded-full">Book a Session</a>
+  </div>
+</header>
+
+<!-- ========== HERO ========== -->
+<section class="relative h-screen min-h-[700px] flex items-center justify-center overflow-hidden">
+  <div class="absolute inset-0 z-0">
+    <img src="back.jpg" alt="Bridal Mehendi" class="w-full h-full object-cover object-top scale-110"/>
+    <div class="absolute inset-0 hero-gradient"></div>
+  </div>
+  <div class="relative z-10 text-center px-6 max-w-4xl mx-auto">
+    <p class="font-body text-sm font-semibold tracking-[0.35em] uppercase text-[#ffdea6] mb-6 opacity-90">Artisan Mehendi Design</p>
+    <h1 class="font-display text-5xl md:text-7xl font-bold text-white mb-8 leading-tight" style="letter-spacing:-0.02em;">
+      Symphony<br/><em class="font-normal">in Henna</em>
+    </h1>
+    <p class="font-body text-lg text-white/80 max-w-xl mx-auto mb-10 leading-relaxed italic">
+      Where traditional heritage meets modern elegance. Crafting bespoke stories on skin with the finest organic henna.
+    </p>
+    <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+      <a href="#portfolio" class="px-10 py-4 bg-white text-[#3e0003] font-body font-semibold text-sm tracking-wider uppercase rounded-full hover:bg-[#ffdad7] transition-all transform hover:-translate-y-1 shadow-lg">
+        View Gallery
+      </a>
+      <a href="https://www.instagram.com/YOUR_INSTAGRAM_USERNAME/" target="_blank" rel="noopener noreferrer" class="inline-block px-10 py-4 border border-white/50 text-white font-body font-semibold text-sm tracking-wider uppercase rounded-full hover:bg-white/10 transition-all backdrop-blur-sm">
+  Book a Session
+</a>
+    </div>
+  </div>
+  <div class="scroll-bounce absolute bottom-10 left-1/2 z-10">
+    <a href="#about"><span class="material-symbols-outlined text-white/50 text-4xl">expand_more</span></a>
+  </div>
+</section>
+
+<!-- ========== ABOUT ========== -->
+<section id="about" class="py-20 md:py-28 px-6 max-w-[1280px] mx-auto">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20 items-center">
+    <div class="lg:col-span-5 reveal-up">
+      <div class="relative">
+        <div class="absolute -inset-3 border border-[#dbc0be] rounded-2xl -z-10 transition-all duration-500 group-hover:inset-0"></div>
+        <img src="big picture.jpg" alt="Mehendi artist at work" class="w-full aspect-[4/5] object-cover rounded-xl shadow-2xl"/>
+        <div class="absolute -bottom-5 -right-5 bg-[#fead4e] p-6 rounded-xl shadow-xl hidden md:block">
+          <span class="font-display text-2xl font-semibold text-[#704200]">12+ Years</span>
+          <p class="font-body text-xs font-semibold text-[#704200]/80 tracking-wider uppercase mt-1">of Craft Mastery</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-7 flex flex-col gap-6 reveal-up" style="transition-delay:150ms">
+      <div class="flex items-center gap-4">
+        <div class="h-px w-10 bg-[#895100]"></div>
+        <span class="font-body text-xs font-semibold tracking-[0.25em] uppercase text-[#895100]">The Story</span>
+      </div>
+      <h2 class="font-display text-4xl md:text-5xl font-semibold text-[#3e0003] leading-tight">Preserving Heritage<br/>Through Every Stroke</h2>
+      <p class="font-body text-lg text-[#554240] leading-relaxed">
+        Mehendi is more than just an art form — it's a celebration of moments, a prayer for prosperity, and a timeless tradition that bridges generations. My journey began with a single cone and a fascination for the intricate patterns that adorn the hands of a bride.
+      </p>
+      <p class="font-body text-base text-[#554240]/80 leading-relaxed">
+        Today, Symphony in Henna represents a refined approach to Mehendi artistry. I specialize in bespoke bridal patterns, contemporary Arabic motifs, and minimalist organic designs. Every stain is a testament to patience, using only 100% natural, triple-sifted henna sourced from the finest gardens of Rajasthan.
+      </p>
+      <div class="grid grid-cols-2 gap-6 py-6 border-y border-[#dbc0be]/40 mt-2">
+        <div class="flex flex-col gap-2">
+          <span class="material-symbols-outlined text-[#895100] text-2xl">eco</span>
+          <h4 class="font-body text-sm font-semibold tracking-wider uppercase text-[#3e0003]">Organic Henna</h4>
+          <p class="font-body text-sm text-[#554240]/80 leading-relaxed">Hand-mixed, chemical-free paste for a deep, safe stain.</p>
+        </div>
+        <div class="flex flex-col gap-2">
+          <span class="material-symbols-outlined text-[#895100] text-2xl">draw</span>
+          <h4 class="font-body text-sm font-semibold tracking-wider uppercase text-[#3e0003]">Bespoke Design</h4>
+          <p class="font-body text-sm text-[#554240]/80 leading-relaxed">Custom patterns reflecting your unique personal story.</p>
+        </div>
+      </div>
+      <a href="#process" class="inline-flex items-center gap-2 font-body text-sm font-semibold text-[#895100] group">
+        Discover the Process
+        <span class="material-symbols-outlined text-lg group-hover:translate-x-2 transition-transform">arrow_forward</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DECORATIVE DIVIDER ========== -->
+<div class="max-w-[600px] mx-auto px-6 py-4 opacity-50">
+  <div class="gold-line">
+    <span class="material-symbols-outlined text-[#887270] text-2xl" style="font-variation-settings:'FILL' 1;">spa</span>
+  </div>
+</div>
+
+<!-- ========== PORTFOLIO ========== -->
+<section id="portfolio" class="py-20 md:py-28 bg-[#f5f3ef]/50">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="text-center mb-16 reveal-up">
+      <p class="font-body text-xs font-semibold tracking-[0.3em] uppercase text-[#895100] mb-3">The Gallery</p>
+      <h2 class="font-display text-4xl md:text-5xl font-semibold text-[#3e0003] mb-4">A Curated Collection</h2>
+      <p class="font-body text-base text-[#554240] max-w-xl mx-auto leading-relaxed">
+        Explore bridal, festive, and contemporary henna designs, each meticulously crafted to perfection.
+      </p>
+    </div>
+
+    <!-- Square Grid -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
+      <!-- Card 1 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square">
+        <img src="card1.jpg" alt="Bridal full-cover mehendi" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Royal Bridal</span>
+          <h3 class="font-display text-xl text-white font-medium">The Rajasthani Dream</h3>
+        </div>
+      </div>
+      <!-- Card 2 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:50ms">
+        <img src="card2.jpg" alt="Rose bouquet back of hand" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Modern Arabic</span>
+          <h3 class="font-display text-xl text-white font-medium">Rose Bouquet</h3>
+        </div>
+      </div>
+      <!-- Card 3 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:100ms">
+        <img src="card3.jpg" alt="Circular mandala bridal" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Bridal Mandala</span>
+          <h3 class="font-display text-xl text-white font-medium">Circular Bloom</h3>
+        </div>
+      </div>
+      <!-- Card 4 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:150ms">
+        <img src="card4.jpg" alt="Floral rose mehndi design" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Arabic Style</span>
+          <h3 class="font-display text-xl text-white font-medium">Floral Rose Trail</h3>
+        </div>
+      </div>
+      <!-- Card 5 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:200ms">
+        <img src="card5.jpg" alt="Full palm Arabic florals" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Full Palm</span>
+          <h3 class="font-display text-xl text-white font-medium">Desert Blooms</h3>
+        </div>
+      </div>
+      <!-- Card 6 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:250ms">
+        <img src="card6.jpg" alt="Lattice and mandala combination" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Geometric</span>
+          <h3 class="font-display text-xl text-white font-medium">The Mandala Series</h3>
+        </div>
+      </div>
+      <!-- Card 7 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:50ms">
+        <img src="card7.jpg " alt="Rose garland wrist design" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Contemporary</span>
+          <h3 class="font-display text-xl text-white font-medium">Wrist Garland</h3>
+        </div>
+      </div>
+      <!-- Card 8 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:100ms">
+        <img src="2.jpg" alt="Minimalist scattered florals" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Minimalist</span>
+          <h3 class="font-display text-xl text-white font-medium">Scattered Blooms</h3>
+        </div>
+      </div>
+      <!-- Card 9 -->
+      <div class="gallery-card relative overflow-hidden rounded-2xl cursor-pointer reveal-up aspect-square" style="transition-delay:150ms">
+        <img src="1.jpg" alt="Classic Arabic palm mehendi" class="w-full h-full object-cover object-center"/>
+        <div class="card-overlay absolute inset-0 bg-gradient-to-t from-[#3e0003]/90 via-transparent to-transparent flex flex-col justify-end p-6">
+          <span class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#ffdea6] mb-1">Arabic Classic</span>
+          <h3 class="font-display text-xl text-white font-medium">Palm Florals</h3>
+        </div>
+      </div>
+    </div>
+
+
+    <div class="mt-14 text-center reveal-up">
+      <button class="px-12 py-4 border border-[#3e0003] text-[#3e0003] font-body text-sm font-semibold tracking-wider uppercase rounded-lg hover:bg-[#3e0003] hover:text-white transition-all duration-300">
+        Explore Full Portfolio
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- ========== DECORATIVE DIVIDER ========== -->
+<div class="max-w-[600px] mx-auto px-6 py-4 opacity-50">
+  <div class="gold-line">
+    <span class="material-symbols-outlined text-[#887270] text-2xl" style="font-variation-settings:'FILL' 1;">spa</span>
+  </div>
+</div>
+
+<!-- ========== SERVICES ========== -->
+<section id="services" class="py-20 md:py-28 px-6 max-w-[1280px] mx-auto">
+  <div class="text-center mb-16 reveal-up">
+    <p class="font-body text-xs font-semibold tracking-[0.3em] uppercase text-[#895100] mb-3">What We Offer</p>
+    <h2 class="font-display text-4xl md:text-5xl font-semibold text-[#3e0003] mb-4">Our Services</h2>
+    <p class="font-body text-base text-[#554240] max-w-lg mx-auto">From intimate festive occasions to grand bridal ceremonies, every session is uniquely crafted for you.</p>
+  </div>
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-7">
+    <!-- Bridal -->
+    <div class="service-card rounded-2xl p-8 bg-white reveal-up flex flex-col gap-5">
+      <div class="w-14 h-14 rounded-full bg-[#fead4e]/20 flex items-center justify-center">
+        <span class="material-symbols-outlined text-[#895100] text-3xl" style="font-variation-settings:'FILL' 1;">favorite</span>
+      </div>
+      <div>
+        <h3 class="font-display text-xl font-semibold text-[#3e0003] mb-2">Bridal Mehendi</h3>
+        <p class="font-body text-sm text-[#554240] leading-relaxed">Full bridal coverage for the hands and feet with intricate traditional or fusion patterns. Includes trial session and day-of application.</p>
+      </div>
+      <div class="mt-auto flex items-end justify-between">
+        <a href="#contact" class="inline-flex items-center gap-1 font-body text-xs font-semibold text-[#895100] hover:gap-2 transition-all">
+          Enquire <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <!-- Festive -->
+    <div class="service-card rounded-2xl p-8 bg-white reveal-up flex flex-col gap-5" style="transition-delay:100ms">
+      <div class="w-14 h-14 rounded-full bg-[#fead4e]/20 flex items-center justify-center">
+        <span class="material-symbols-outlined text-[#895100] text-3xl" style="font-variation-settings:'FILL' 1;">celebration</span>
+      </div>
+      <div>
+        <h3 class="font-display text-xl font-semibold text-[#3e0003] mb-2">Festive Mehendi</h3>
+        <p class="font-body text-sm text-[#554240] leading-relaxed">Elegant Arabic or Moroccan-inspired designs for Eid, Diwali, engagement functions, or any special occasion.</p>
+      </div>
+      <div class="mt-auto flex items-end justify-between">
+        <a href="#contact" class="inline-flex items-center gap-1 font-body text-xs font-semibold text-[#895100] hover:gap-2 transition-all">
+          Enquire <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+    <!-- Contemporary -->
+    <div class="service-card rounded-2xl p-8 bg-white reveal-up flex flex-col gap-5" style="transition-delay:200ms">
+      <div class="w-14 h-14 rounded-full bg-[#fead4e]/20 flex items-center justify-center">
+        <span class="material-symbols-outlined text-[#895100] text-3xl" style="font-variation-settings:'FILL' 1;">auto_awesome</span>
+      </div>
+      <div>
+        <h3 class="font-display text-xl font-semibold text-[#3e0003] mb-2">Contemporary & Minimal</h3>
+        <p class="font-body text-sm text-[#554240] leading-relaxed">Modern minimalist and fine-line designs — perfect for fashion shoots, mehendi parties, or everyday expression.</p>
+      </div>
+      <div class="mt-auto flex items-end justify-between">
+        <a href="#contact" class="inline-flex items-center gap-1 font-body text-xs font-semibold text-[#895100] hover:gap-2 transition-all">
+          Enquire <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== PROCESS ========== -->
+<section id="process" class="py-20 md:py-28 bg-[#3e0003] henna-pattern-bg overflow-hidden">
+  <div class="relative z-10 max-w-[1280px] mx-auto px-6">
+    <div class="text-center mb-16 reveal-up">
+      <p class="font-body text-xs font-semibold tracking-[0.3em] uppercase text-[#ecc070] mb-3">How It Works</p>
+      <h2 class="font-display text-4xl md:text-5xl font-semibold text-white mb-4">The Journey to Your Design</h2>
+      <p class="font-body text-base text-white/60 max-w-lg mx-auto">A thoughtful process to ensure your Mehendi is as meaningful as it is beautiful.</p>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-12 md:gap-6 relative">
+      <div class="process-step text-center reveal-up flex flex-col items-center gap-4">
+        <div class="w-14 h-14 rounded-full border-2 border-[#ecc070]/40 bg-[#5d1212] flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#ecc070] text-2xl">forum</span>
+        </div>
+        <h3 class="font-display text-lg font-medium text-white">Consultation</h3>
+        <p class="font-body text-sm text-white/60 leading-relaxed">We discuss your vision, occasion, and preferences to craft the perfect design brief.</p>
+      </div>
+      <div class="process-step text-center reveal-up flex flex-col items-center gap-4" style="transition-delay:100ms">
+        <div class="w-14 h-14 rounded-full border-2 border-[#ecc070]/40 bg-[#5d1212] flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#ecc070] text-2xl">draw</span>
+        </div>
+        <h3 class="font-display text-lg font-medium text-white">Custom Design</h3>
+        <p class="font-body text-sm text-white/60 leading-relaxed">Your unique pattern is sketched and refined until it resonates with your story.</p>
+      </div>
+      <div class="process-step text-center reveal-up flex flex-col items-center gap-4" style="transition-delay:200ms">
+        <div class="w-14 h-14 rounded-full border-2 border-[#ecc070]/40 bg-[#5d1212] flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#ecc070] text-2xl">spa</span>
+        </div>
+        <h3 class="font-display text-lg font-medium text-white">Application</h3>
+        <p class="font-body text-sm text-white/60 leading-relaxed">Applied with precision using fresh organic henna paste for a deep, rich stain.</p>
+      </div>
+      <div class="process-step text-center reveal-up flex flex-col items-center gap-4" style="transition-delay:300ms">
+        <div class="w-14 h-14 rounded-full border-2 border-[#ecc070]/40 bg-[#5d1212] flex items-center justify-center">
+          <span class="material-symbols-outlined text-[#ecc070] text-2xl">photo_camera</span>
+        </div>
+        <h3 class="font-display text-lg font-medium text-white">The Reveal</h3>
+        <p class="font-body text-sm text-white/60 leading-relaxed">After drying, the paste crumbles to reveal a stunning, long-lasting stain.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIAL ========== -->
+<section class="py-20 md:py-28 px-6 bg-[#fbf9f5]">
+  <div class="max-w-[900px] mx-auto text-center reveal-up">
+    <span class="material-symbols-outlined text-[#fead4e] text-6xl opacity-50 mb-6 block" style="font-variation-settings:'FILL' 1;">format_quote</span>
+    <p class="font-display text-2xl md:text-3xl italic text-[#3e0003] max-w-3xl mx-auto mb-10 leading-relaxed font-medium">
+      "The detail in the work is simply breathtaking. My bridal mehendi stayed dark for over two weeks, and the design was exactly what I had envisioned. A true artist who understands the soul of henna."
+    </p>
+    <!-- <div class="flex items-center justify-center gap-4"> -->
+      <div class="flex items-center justify-center gap-4">
+        <div class="w-12 h-12 rounded-full bg-[#eae8e4] overflow-hidden flex items-center justify-center">
+          <img 
+            src="bride.jpg" 
+            alt="User profile picture" 
+            class="w-full h-full object-cover"/>
+      </div>
+      <div class="text-left">
+        <h5 class="font-body text-sm font-semibold text-[#3e0003]">Ananya Sharma</h5>
+        <p class="font-body text-xs text-[#554240]/70 tracking-wider uppercase">Bridal Client, 2026</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CONTACT ========== -->
+<section id="contact" class="py-20 md:py-28 bg-[#f5f3ef]">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
+      <div class="reveal-up">
+        <p class="font-body text-xs font-semibold tracking-[0.3em] uppercase text-[#895100] mb-3">Get In Touch</p>
+        <h2 class="font-display text-4xl md:text-5xl font-semibold text-[#3e0003] mb-6 leading-tight">Book Your<br/>Session Today</h2>
+        <p class="font-body text-base text-[#554240] leading-relaxed mb-10">
+          Whether you're a bride-to-be or celebrating a festive occasion, I'd love to discuss your design. Reach out to check availability and begin your Mehendi journey.
+        </p>
+        <div class="flex flex-col gap-5">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-[#fead4e]/20 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-[#895100] text-xl">call</span>
+            </div>
+            <div>
+              <p class="font-body text-xs font-semibold tracking-wider uppercase text-[#554240]/60 mb-0.5">Call or Instagram</p>
+              <a href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME" target="_blank" rel="noopener noreferrer" class="font-body text-base font-semibold text-[#3e0003] hover:text-[#895100] transition-colors">
+                @symphony_in_henna</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-[#fead4e]/20 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-[#895100] text-xl">mail</span>
+            </div>
+            <div>
+              <p class="font-body text-xs font-semibold tracking-wider uppercase text-[#554240]/60 mb-0.5">Email</p>
+              <a href="mailto:hello@symphonyinhenna.com" class="font-body text-base font-semibold text-[#3e0003] hover:text-[#895100] transition-colors">hello@symphonyinhenna.com</a>
+            </div>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded-full bg-[#fead4e]/20 flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-[#895100] text-xl">location_on</span>
+            </div>
+            <div>
+              <p class="font-body text-xs font-semibold tracking-wider uppercase text-[#554240]/60 mb-0.5">Location</p>
+              <p class="font-body text-base font-semibold text-[#3e0003]">Bhiwandi, Maharashtra, India</p>
+            </div>
+          </div>
+        </div>
+      </div> 
+      <!-- Contact Form -->
+      <div class="bg-white rounded-2xl p-8 shadow-sm border border-[#dbc0be]/30 reveal-up" style="transition-delay:150ms">
+        <h3 class="font-display text-xl font-semibold text-[#3e0003] mb-6">Send a Message</h3>
+        <div class="flex flex-col gap-5">
+          <div class="flex flex-col gap-1.5">
+            <label class="font-body text-xs font-semibold tracking-wider uppercase text-[#554240]">Full Name</label>
+            <input type="text" placeholder="Your name" class="font-body text-base text-[#1b1c1a] border-b border-[#dbc0be] py-2.5 bg-transparent placeholder:text-[#554240]/40 transition-colors"/>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-body text-xs font-semibold tracking-wider uppercase text-[#554240]">Phone / WhatsApp</label>
+            <input type="tel" placeholder="+91 00000 00000" class="font-body text-base text-[#1b1c1a] border-b border-[#dbc0be] py-2.5 bg-transparent placeholder:text-[#554240]/40 transition-colors"/>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-body text-xs font-semibold tracking-wider uppercase text-[#554240]">Occasion</label>
+            <select class="font-body text-base text-[#1b1c1a] border-b border-[#dbc0be] py-2.5 bg-transparent appearance-none outline-none cursor-pointer">
+              <option value="" class="text-[#554240]/40">Select occasion…</option>
+              <option>Bridal Mehendi</option>
+              <option>Festive Mehendi</option>
+              <option>Engagement</option>
+              <option>Eid / Diwali</option>
+              <option>Contemporary / Minimalist</option>
+            </select>
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="font-body text-xs font-semibold tracking-wider uppercase text-[#554240]">Message</label>
+            <textarea rows="3" placeholder="Tell me about your design vision, date, and any inspiration…" class="font-body text-base text-[#1b1c1a] border-b border-[#dbc0be] py-2.5 bg-transparent placeholder:text-[#554240]/40 resize-none transition-colors"></textarea>
+          </div>
+          <button class="mt-2 w-full py-4 bg-[#3e0003] text-white font-body text-sm font-semibold tracking-wider uppercase rounded-lg hover:bg-[#5d1212] transition-all transform hover:-translate-y-0.5 shadow-md">
+            <a href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME" target="_blank" rel="noopener noreferrer" class="text-white no-underline">Enquiry</a>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section> 
+
+<!-- ========== FOOTER ========== -->
+<footer class="bg-[#f5f3ef] border-t border-[#dbc0be]/50 py-16">
+  <div class="max-w-[1280px] mx-auto px-6">
+    <div class="flex flex-col md:flex-row justify-between items-start gap-12 mb-12">
+      <div class="flex flex-col gap-5 max-w-xs">
+        <div class="flex items-center gap-3">
+          <span class="material-symbols-outlined text-[#3e0003] text-3xl" style="font-variation-settings:'FILL' 1;">spa</span>
+          <span class="font-display text-xl font-semibold text-[#3e0003] tracking-tight">Symphony in Henna</span>
+        </div>
+        <p class="font-body text-sm text-[#554240] leading-relaxed">
+          Bespoke henna artistry for weddings, festivals, and celebrations. Crafted with love, inspired by tradition.
+        </p>
+        <div class="flex gap-3">
+  <!-- Instagram Link (Replaced camera_alt) -->
+  <a href="https://ig.me/m/YOUR_INSTAGRAM_USERNAME" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-[#887270] flex items-center justify-center text-[#3e0003] hover:bg-[#3e0003] hover:text-white hover:border-[#3e0003] transition-all transform hover:scale-105">
+    <!-- SVG used because Material Symbols lacks an Instagram icon -->
+    <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+      <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.051.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+    </svg>
+  </a>
+
+  <!-- Email Link (mail) -->
+  <a href="mailto:your_email@example.com" class="w-10 h-10 rounded-full border border-[#887270] flex items-center justify-center text-[#3e0003] hover:bg-[#3e0003] hover:text-white hover:border-[#3e0003] transition-all transform hover:scale-105">
+    <span class="material-symbols-outlined text-base">mail</span>
+  </a>
+
+  <!-- WhatsApp Link (chat) -->
+  <a href="https://wa.me/YOUR_PHONE_NUMBER" target="_blank" rel="noopener noreferrer" class="w-10 h-10 rounded-full border border-[#887270] flex items-center justify-center text-[#3e0003] hover:bg-[#3e0003] hover:text-white hover:border-[#3e0003] transition-all transform hover:scale-105">
+    <span class="material-symbols-outlined text-base">chat</span>
+  </a>
+</div>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-10 flex-1 md:justify-items-end">
+        <div class="flex flex-col gap-3">
+          <h4 class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#3e0003]">Navigation</h4>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#portfolio" class="font-body text-sm text-[#554240] hover:text-[#895100] transition-colors">Portfolio</a></li>
+            <li><a href="#services" class="font-body text-sm text-[#554240] hover:text-[#895100] transition-colors">Services</a></li>
+            <li><a href="#process" class="font-body text-sm text-[#554240] hover:text-[#895100] transition-colors">Process</a></li>
+            <li><a href="#contact" class="font-body text-sm text-[#554240] hover:text-[#895100] transition-colors">Contact</a></li>
+          </ul>
+        </div>
+        <div class="flex flex-col gap-3">
+          <h4 class="font-body text-xs font-semibold tracking-[0.2em] uppercase text-[#3e0003]">Legal</h4>
+          <ul class="flex flex-col gap-2">
+            <li><a href="#" class="font-body text-sm text-[#554240] hover:text-[#895100] transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="font-body text-sm text-[#554240] hover:text-[#895100] transition-colors">Terms of Service</a></li>
+            <li><a href="#contact" class="font-body text-sm text-[#554240] hover:text-[#895100] transition-colors">Bookings</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="pt-8 border-t border-[#dbc0be]/40 flex flex-col md:flex-row justify-between items-center gap-3 text-[#554240] text-xs font-body">
+      <p>© 2026 Symphony in Henna. All rights reserved.</p>
+      <p>Built by Webaura BY III .</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('active');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal-up').forEach(el => observer.observe(el));
+
+  // Nav shrink on scroll
+  const nav = document.getElementById('main-nav');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) {
+      nav.classList.add('py-2', 'shadow-sm');
+      nav.classList.remove('py-4');
+    } else {
+      nav.classList.remove('py-2', 'shadow-sm');
+      nav.classList.add('py-4');
+    }
+  });
+</script>
+</body>
+</html>
